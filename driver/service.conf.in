@@ -1,0 +1,3 @@
+# Installed by apollo-solocast/driver/install.sh. PipeWire only loads plugins from this path.
+[Service]
+Environment=LADSPA_PATH=@PLUGIN_DIR@:/usr/lib/ladspa:/usr/lib64/ladspa

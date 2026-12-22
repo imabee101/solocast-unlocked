@@ -1,0 +1,33 @@
+# Installed by apollo-solocast/driver/install.sh.
+#
+# Lets Apollo hear what the speakers play, so it can remove that sound from the microphone. It is never mixed into the
+# microphone, and its own output is silence. It must live in the sound server, where it shares memory with the microphone's node.
+context.modules = [
+  { name = libpipewire-module-filter-chain
+    flags = [ nofail ]
+    args = {
+      node.description = "Apollo Playback Reference"
+      media.name       = "Apollo Playback Reference"
+      filter.graph = {
+        nodes   = [ { type = ladspa name = reference plugin = "@PLUGIN@" label = apollo_reference } ]
+        inputs  = [ "reference:Playback L" "reference:Playback R" ]
+        outputs = [ "reference:Silence L" "reference:Silence R" ]
+      }
+      capture.props = {
+        node.name           = "effect_input.apollo_reference"
+        node.passive        = true
+        node.group          = "apollo-solocast"
+        stream.capture.sink = true
+        stream.monitor      = true
+        audio.position      = [ FL FR ]
+      }
+      playback.props = {
+        node.name        = "effect_output.apollo_reference"
+        node.passive     = true
+        node.autoconnect = false
+        node.group       = "apollo-solocast"
+        audio.position   = [ FL FR ]
+      }
+    }
+  }
+]

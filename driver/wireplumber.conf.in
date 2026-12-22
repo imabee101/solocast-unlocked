@@ -1,0 +1,27 @@
+# Installed by apollo-solocast/driver/install.sh. Do not edit here: change driver/wireplumber.conf.in and install again.
+#
+# Low-delay capture for the custom-firmware SoloCast, with the Apollo processing inside the microphone's own node.
+# There is no separate processing chain, so there is no extra audio block of delay. docs/driver.md explains each value.
+monitor.alsa.rules = [
+  {
+    matches = [ { node.name = "~alsa_input.@ALSA@.*" } ]
+    actions = {
+      update-props = {
+        node.description       = "@PRODUCT@"
+        node.group             = "apollo-solocast"
+        node.latency           = "64/48000"
+        priority.session       = 2600
+        priority.driver        = 2600
+        audio.format           = "S24_3LE"
+        audio.rate             = 48000
+        api.alsa.period-size   = 48
+        api.alsa.period-num    = 170
+        api.alsa.headroom      = 48
+        api.alsa.disable-batch = true
+        session.suspend-timeout-seconds = 0
+        # gain: gives back the 12.25 dB that is not applied inside the microphone, in float where it cannot clip
+        audioconvert.filter-graph.0 = "{ nodes = [ { type = builtin name = gainL label = linear control = { Mult = 4.097 Add = 0.0 } } { type = builtin name = gainR label = linear control = { Mult = 4.097 Add = 0.0 } } { type = ladspa name = apollo plugin = \"@PLUGIN@\" label = apollo_broadcast_stereo } ] links = [ { output = \"gainL:Out\" input = \"apollo:Input L\" } { output = \"gainR:Out\" input = \"apollo:Input R\" } ] inputs = [ \"gainL:In\" \"gainR:In\" ] outputs = [ \"apollo:Output L\" \"apollo:Output R\" ] }"
+      }
+    }
+  }
+]
