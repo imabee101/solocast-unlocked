@@ -1,0 +1,28 @@
+[package]
+name = "apollo-voice"
+version = "1.1.0"
+edition = "2021"
+description = "Zero-knob studio vocal chain: CLAP, VST3 and LADSPA plugin, live microphone and file processor in pure Rust"
+license = "MIT"
+repository = "https://github.com/imabee101/audio-rs"
+readme = "README.md"
+keywords = ["audio", "dsp", "vst3", "clap", "voice"]
+categories = ["multimedia::audio", "command-line-utilities"]
+
+[lib]
+name = "apollo_voice"
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "apollo-voice"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "unwind" # plugin hosts must survive a panic
+strip = false
+
+[profile.test]
+opt-level = 2
