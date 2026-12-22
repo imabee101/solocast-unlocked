@@ -13,7 +13,7 @@ jobs:
   tools:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - run: make test-tools
       - run: shellcheck -x driver/*.sh
       - name: C tools compile
@@ -34,8 +34,9 @@ jobs:
         shell: bash
         working-directory: dsp
     steps:
-      - uses: actions/checkout@v5
-      - run: rustup update stable
+      - uses: actions/checkout@v7
+      - run: rustup update stable && rustup component add clippy
+      - run: cargo clippy --release --all-targets --locked -- -D warnings
       - run: cargo test --release --locked
       - run: cargo build --release --locked
       - name: Install the plugins and check the program starts
