@@ -74,9 +74,14 @@ Worth knowing before you try them again.
 With playback at −18 dBFS on the development setup, nothing traceable reached the microphone, with speaker removal on or off. So its removal could not be
 tested there on real sound. Its unit tests pass.
 
+## Unplugging
+
+After a real unplug and replug, 50.05 starts by itself with the right name, boost off, low cut on and the volume at 0 dB. The driver
+picks it up again without help.
+
 ## Not tested
 
-Unplugging version 50.05, suspend, very loud speech, Windows, macOS, a second microphone.
+Suspend, very loud speech, Windows, macOS, a second microphone.
 
 ## Traps
 
