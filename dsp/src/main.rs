@@ -17,7 +17,7 @@ use std::time::Instant;
 fn print_usage() {
     eprintln!(
         "\
-apollo-voice v1.1.0 — Zero-Knob Studio Broadcast Vocal Processor
+apollo-voice v1.2.0 — Zero-Knob Studio Broadcast Vocal Processor
 
 USAGE:
   apollo-voice process <input> <output> [--pcm24 | --pcm16 | --float32] [--mono]
