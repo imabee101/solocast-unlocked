@@ -1,14 +1,18 @@
-# Apollo SoloCast
+# SoloCast Unlocked
 
-**Open firmware, driver and voice processing that turn a cheap USB microphone into a broadcast chain.**
+**Custom firmware for a cheap USB microphone, and a Linux driver that runs a broadcast voice chain inside its audio node.
+From your voice to your app in about 13 ms, everything included.**
 
+[![test](https://github.com/imabee101/solocast-unlocked/actions/workflows/test.yml/badge.svg)](https://github.com/imabee101/solocast-unlocked/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 ![The path from capsule to app](docs/stack.svg)
 
-The HyperX SoloCast is a small, inexpensive USB microphone. Its stock firmware adds a fixed digital boost, which uses up headroom
-and improves nothing, and it leaves its own low cut switched off. This project fixes that inside the microphone, and then runs a
-complete vocal chain inside the microphone's own Linux audio node. Apps just see one good microphone.
+Inside a HyperX SoloCast sits a small 8051 processor running 64 KB of code. That code adds a fixed digital boost, which uses up
+headroom and improves nothing, and it leaves the microphone's own low cut switched off. No setting on the PC can change that.
+
+So this project changes the code. Then it does the rest on the PC, where there is real computing power: noise removal, leveling, compression and
+limiting, inside the microphone's own Linux audio node. Apps just see one good microphone, called **Apollo SoloCast**.
 
 ## What you get
 
@@ -35,6 +39,18 @@ separate processing chain. Methods, and everything that did *not* help: [docs/me
 **What it does not do:** the microphone's own converter noise is unchanged. Every register that looked like it could matter was tried, and none lowered it. The
 background gets quieter in the processing, not in the hardware.
 
+## How the microphone was opened up
+
+- **It answers questions.** The chip accepts USB commands that read and write its registers while it runs. So every idea could be tried live and
+  undone by a restart, long before anything was flashed. [The commands](docs/usb-protocol.md)
+- **The first erase did nothing.** The chip said yes and changed nothing: a write-protect pin it controls itself was still on. That is why the
+  flasher here never trusts an answer and reads everything back.
+- **It has a way home.** One byte decides if the chip starts its firmware or waits in a loader that cannot be erased. By writing that byte last,
+  and clearing it first, a failed flash becomes a retry. [How that works](docs/flashing.md)
+- **The tests pull the plug.** The real flasher runs against a simulated microphone that loses power at every step that changes something.
+- **Dead ends are written down.** High-speed USB, 96 kHz, a custom format, and the settings from HP's newer firmware all sounded promising.
+  None survived measuring. [What did not help](docs/measurements.md#things-that-did-not-help)
+
 ## Before you start
 
 You need all of these:
@@ -53,7 +69,7 @@ No firmware is included here, because it belongs to HP. You read it from your ow
 ## Install
 
 ```bash
-git clone <this repository> apollo-solocast && cd apollo-solocast
+git clone https://github.com/imabee101/solocast-unlocked.git && cd solocast-unlocked
 
 # 1. Save the original firmware. Keep this file.
 sudo ./solocast read stock.bin
@@ -84,7 +100,7 @@ apollo-voice listening headphones && driver/install.sh
 
 | You have | Use |
 |---|---|
-| Any microphone, any system | [`dsp/`](dsp/README.md): the voice processing as a VST3, CLAP or LADSPA plugin, or as a program for files |
+| Any microphone, any system | [audio-rs](https://github.com/imabee101/audio-rs): the voice processing alone, as a VST3, CLAP or LADSPA plugin, or as a program for files |
 | This microphone on Windows or macOS | The firmware alone. It is a standard USB microphone. Not tested there yet |
 | A different USB microphone on Linux | [`driver/`](docs/driver.md): the approach carries over, the names need changing |
 

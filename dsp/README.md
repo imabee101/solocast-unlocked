@@ -1,6 +1,6 @@
 # `apollo-voice`
 
-> This is the signal processing part of [apollo-solocast](../README.md). It does not need that microphone: everything below works on its own, with any microphone.
+> This is the signal processing part of [solocast-unlocked](../README.md). It does not need that microphone: everything below works on its own, with any microphone.
 
 **Makes a USB desk microphone sound like a broadcast vocal chain. No knobs.**
 
@@ -55,6 +55,8 @@ This installs CLAP and VST3 for the current user. Rescan plugins in your audio a
 ```
 
 This finds your microphone, registers a user service, and adds **Apollo Studio Broadcast Mic (HyperX)** as a microphone in every app. `apollo-voice status` inspects it and `apollo-voice uninstall-pipewire` removes it.
+
+Install `rtkit` too, if your system does not have it. It gives audio realtime priority; without it, sound can crackle when the computer is busy.
 
 #### Speakers or Headphones
 

@@ -11,6 +11,9 @@
 | [`tests/`](../tests) | Tests for all of the above except `dsp/`, which has its own | Python |
 | [`docs/`](.) | What you are reading | |
 
+`dsp/` is the same code as [audio-rs](https://github.com/imabee101/audio-rs), which is for people without this microphone. When you change
+the processing here, copy `src/`, `tests/`, `examples/` and the two `Cargo` files there as well.
+
 `tools/solocast`, from the bottom up:
 
 | File | Job |

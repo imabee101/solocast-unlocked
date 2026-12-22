@@ -1,4 +1,4 @@
-# Installed by apollo-solocast/driver/install.sh. Do not edit here: change driver/wireplumber.conf.in and install again.
+# Installed by solocast-unlocked/driver/install.sh. Do not edit here: change driver/wireplumber.conf.in and install again.
 #
 # Low-delay capture for the custom-firmware SoloCast, with the Apollo processing inside the microphone's own node.
 # There is no separate processing chain, so there is no extra audio block of delay. docs/driver.md explains each value.

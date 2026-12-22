@@ -1,4 +1,4 @@
-# Installed by apollo-solocast/driver/install.sh.
+# Installed by solocast-unlocked/driver/install.sh.
 #
 # Lets Apollo hear what the speakers play, so it can remove that sound from the microphone. It is never mixed into the
 # microphone, and its own output is silence. It must live in the sound server, where it shares memory with the microphone's node.
