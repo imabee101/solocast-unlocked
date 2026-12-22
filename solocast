@@ -1,0 +1,11 @@
+#!/usr/bin/env python3
+"""Entry point: ./solocast COMMAND. The code is in tools/solocast."""
+import sys
+from pathlib import Path
+
+sys.dont_write_bytecode = True  # running with sudo must not leave files owned by root
+sys.path.insert(0, str(Path(__file__).resolve().parent / "tools"))
+
+from solocast.cli import main  # noqa: E402
+
+sys.exit(main())
