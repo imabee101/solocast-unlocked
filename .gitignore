@@ -1,0 +1,16 @@
+# Firmware images and anything derived from them contain HP's code. Never commit them.
+*.bin
+*.rfw
+*.lst
+/build/
+/backups/
+
+# Build output
+target/
+__pycache__/
+*.pyc
+
+# Recordings
+*.wav
+*.f32
+*.raw
