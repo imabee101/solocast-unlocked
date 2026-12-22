@@ -1,0 +1,44 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tools:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: make test-tools
+      - run: shellcheck -x driver/*.sh
+      - name: C tools compile
+        run: |
+          sudo apt-get update && sudo apt-get install -y libasound2-dev
+          for f in capture lateness; do cc -O2 -Wall -Wextra -Werror -o /tmp/$f tools/$f.c -lasound; done
+      - name: No firmware images in the repository
+        run: "! git ls-files | grep -iE '\\.(bin|rfw|lst|msixbundle)$'"
+
+  dsp:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: dsp
+    steps:
+      - uses: actions/checkout@v5
+      - run: rustup update stable
+      - run: cargo test --release --locked
+      - run: cargo build --release --locked
+      - name: Install the plugins and check the program starts
+        run: |
+          ./target/release/apollo-voice install-plugins
+          ./target/release/apollo-voice benchmark
